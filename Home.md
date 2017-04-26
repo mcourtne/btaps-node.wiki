@@ -1,8 +1,3 @@
-# Global
-
-
-
-
 
 * * *
 
@@ -12,6 +7,7 @@ Represents a PS-BTaps device
 **btaddr**: `String` , Bluetooth address of device provided at construction
 **timers**: `Array.&lt;BTapsTimer&gt;` , Timers on device, empty when disconnected
 **enabled**: `Boolean` , Current state of the switch, always false when disconnected
+**timers**: `Object` , switch state on device (true = On; false = Off)
 ### BTaps.connect() 
 
 Connect to device
@@ -73,15 +69,14 @@ Delete a timer from device
 
 Request timers and enabled state stored on device
 
-**Returns**: `Promise`, resolves to ...; rejected on write fail or response timeout
+**Returns**: `Promise.&lt;State&gt;`, resolves to State; rejected on write fail or response timeout
 
 
 ## Class: BTapsTimer
 Timer datatype for PS-BTaps1 switch
 
 **id**: `Number` , Numeric identifier for timer, [0,255]
-**name**:  , Text identifier for timer, up to 16 characters
-@ {String}
+**name**: `String` , Text identifier for timer, upto 16 characters
 **startTime**: `Array.&lt;Number&gt;` , Time the switch becomes enabled, [hour,minute]
 **endTime**: `Array.&lt;Number&gt;` , Time the switch becomes disabled, [hour,minute]
 **enabled**: `Boolean` , Timer active flag
